@@ -1,4 +1,9 @@
 <x-guest-layout>
+    <div class="mb-5 text-center">
+        <h1 class="font-heading text-xl font-bold text-asimm-heading">Espace administration</h1>
+        <p class="mt-1 text-sm text-asimm-text">Connectez-vous pour gérer les événements de l’ASIMM.</p>
+    </div>
+
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
     <form method="POST" action="{{ route('admin.login.store') }}">
@@ -25,8 +30,8 @@
             </label>
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>Se connecter</x-primary-button>
+        <div class="mt-6">
+            <x-primary-button class="w-full">Se connecter</x-primary-button>
         </div>
     </form>
 </x-guest-layout>

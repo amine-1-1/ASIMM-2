@@ -23,3 +23,9 @@
 .admin-input:focus{border-color:#018880;background:#fff}
 .admin-checkbox{accent-color:#018880}
 .admin-pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:24px;font-size:.88rem;color:#475569}
+
+/* Thème ASIMM : titres des pages (bandeau sous le menu) */
+header h2 {
+    font-family: "Raleway", sans-serif;
+    color: #31221c;
+}
