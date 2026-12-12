@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Route;
 
 // Site public (visiteurs) : servi par Laravel, par exemple http://localhost:8000/index.html
 Route::get('/{page}', [SiteController::class, 'page'])
-    ->whereIn('page', ['index.html', 'membership.html', 'career.html', 'service-details.html', 'starter-page.html', 'style.css']);
+    ->whereIn('page', ['index.html', 'membership.html', 'career.html', 'service-details.html', 'starter-page.html', 'sponsership.html', 'private_politique.html', 'style.css']);
 Route::get('/assets/{path}', [SiteController::class, 'asset'])->where('path', '.*');
 
 // Calendrier public : calendrier.html rempli avec les événements publiés
