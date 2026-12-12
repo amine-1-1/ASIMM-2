@@ -10,9 +10,13 @@ class DashboardController extends Controller
     public function index(Request $request)
     {
         $user = $request->user()->load('role');
-        $evenements = Event::with('creator')
-            ->orderBy('start_date', 'desc')
-            ->paginate(15);
+        $events = Event::with('creator');
+
+        if (! $user->isAdmin()) {
+            $events->where('is_published', true);
+        }
+
+        $evenements = $events->orderBy('start_date', 'desc')->paginate(15);
 
         return view('dashboard', compact('user', 'evenements'));
     }

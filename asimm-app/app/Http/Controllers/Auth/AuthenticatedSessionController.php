@@ -28,7 +28,9 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('admin.events.index', absolute: false));
+        $destination = $request->user()->isAdmin() ? 'admin.events.index' : 'dashboard';
+
+        return redirect()->intended(route($destination, absolute: false));
     }
 
     /**

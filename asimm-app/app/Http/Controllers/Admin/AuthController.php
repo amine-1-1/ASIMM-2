@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -32,11 +33,11 @@ class AuthController extends Controller
         }
 
         // Récupère l'utilisateur qui vient de se connecter
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = Auth::user();
 
         // Vérifie que l'utilisateur a bien le rôle admin
-        if (! $user->hasRole('admin')) {
+        if (! $user->isAdmin()) {
             // Si ce n'est pas un admin, on le déconnecte immédiatement
             Auth::logout();
 
@@ -53,8 +54,7 @@ class AuthController extends Controller
         $user->last_login_at = now();
         $user->save();
 
-        // Redirige vers la page admin demandée, ou la liste des utilisateurs par défaut
-        return redirect()->intended(route('admin.users.index'));
+        return redirect()->intended(route('admin.events.index'));
     }
 
     // Déconnecte l'administrateur

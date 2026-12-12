@@ -8,7 +8,7 @@
     <div class="py-12">
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white shadow-sm sm:rounded-lg p-6">
-                <form method="POST" action="{{ route('admin.events.update', $evenement->id) }}">
+                <form method="POST" action="{{ route('admin.events.update', $evenement->id) }}" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
 
@@ -78,6 +78,27 @@
                                           :value="old('link_label', $evenement->link_label)" />
                             <x-input-error :messages="$errors->get('link_label')" class="mt-2" />
                         </div>
+                    </div>
+
+                    {{-- Image (affichée dans « Évènement à la une » sur le calendrier) --}}
+                    <div class="mt-4">
+                        <x-input-label for="image" value="Image (optionnelle)" />
+
+                        @if ($evenement->imageUrl())
+                            <div class="mt-2 flex items-center gap-4">
+                                <img src="{{ $evenement->imageUrl() }}" alt="Image actuelle" class="h-24 w-40 object-cover rounded-md border border-gray-200">
+                                <label for="remove_image" class="inline-flex items-center">
+                                    <input id="remove_image" name="remove_image" type="checkbox" value="1"
+                                           class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                                    <span class="ms-2 text-sm text-gray-700">Retirer l'image</span>
+                                </label>
+                            </div>
+                        @endif
+
+                        <input id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp"
+                               class="block mt-1 w-full text-sm text-gray-700 border border-gray-300 rounded-md shadow-sm file:mr-4 file:py-2 file:px-4 file:border-0 file:bg-gray-100 file:text-gray-700 file:font-semibold">
+                        <p class="mt-1 text-xs text-gray-500">JPG, PNG ou WebP, 4 Mo maximum. Choisir un fichier remplace l'image actuelle. Elle apparaît dans « Évènement à la une » sur le calendrier.</p>
+                        <x-input-error :messages="$errors->get('image')" class="mt-2" />
                     </div>
 
                     {{-- Publication --}}

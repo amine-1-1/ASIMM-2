@@ -3479,3 +3479,128 @@ section,
   color: var(--default-color);
   font-weight: 600;
 }
+
+/*--------------------------------------------------------------
+# Calendrier : titres de section, badge "À venir", message vide
+--------------------------------------------------------------*/
+.events-2 .events-list .events-section-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  margin-bottom: 1rem;
+}
+
+.events-2 .events-list .event-item .event-content .event-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color), transparent 88%);
+  padding: 0.2rem 0.65rem;
+  border-radius: 50px;
+  margin-bottom: 0.6rem;
+}
+
+.events-2 .events-list .event-item:not(.is-upcoming) .event-date {
+  background: color-mix(in srgb, var(--default-color), transparent 35%);
+}
+
+.events-2 .events-list .event-item:target {
+  box-shadow: 0 0 0 2px var(--accent-color);
+}
+
+.events-2 .events-list .events-empty {
+  background: var(--surface-color);
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+}
+
+.events-2 .events-list .events-empty i {
+  display: block;
+  font-size: 2rem;
+  color: var(--accent-color);
+  margin-bottom: 0.5rem;
+}
+
+.events-2 .events-list .events-empty p {
+  margin: 0;
+}
+
+.events-2 .sidebar .event-calendar .calendar-body .days a.day {
+  text-decoration: none;
+}
+
+.events-2 .sidebar .event-calendar .calendar-body .days .day.is-today {
+  box-shadow: inset 0 0 0 1px var(--accent-color);
+  font-weight: 700;
+}
+
+.events-2 .sidebar .event-calendar .calendar-body .days .day.has-event.other-month {
+  color: var(--contrast-color);
+  opacity: 0.55;
+}
+
+/* Calendrier : diaporama « Évènement à la une » */
+.events-2 .sidebar .featured-carousel .featured-event-content img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.events-2 .sidebar .featured-carousel .featured-carousel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+}
+
+.events-2 .sidebar .featured-carousel .featured-carousel-arrow {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 75%);
+  border-radius: 50%;
+  background: var(--surface-color);
+  color: var(--heading-color);
+  transition: all 0.2s ease;
+}
+
+.events-2 .sidebar .featured-carousel .featured-carousel-arrow:hover {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: var(--contrast-color);
+}
+
+.events-2 .sidebar .featured-carousel .carousel-indicators {
+  position: static;
+  margin: 0;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.events-2 .sidebar .featured-carousel .carousel-indicators [data-bs-target] {
+  width: 8px;
+  height: 8px;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--default-color), transparent 70%);
+  opacity: 1;
+}
+
+.events-2 .sidebar .featured-carousel .carousel-indicators .active {
+  background-color: var(--accent-color);
+}

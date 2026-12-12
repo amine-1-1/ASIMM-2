@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Admin;
 
+use App\Models\Event;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -54,6 +55,24 @@ class EventCreationTest extends TestCase
             'created_by' => $admin->id,
             'is_published' => true,
         ]);
+    }
+
+    public function test_admin_can_view_an_event(): void
+    {
+        $admin = $this->createAdmin();
+        $event = Event::create([
+            'title' => 'Assemblée annuelle',
+            'start_date' => '2026-11-10',
+            'end_date' => '2026-11-10',
+            'description' => 'Rencontre annuelle des membres.',
+            'is_published' => true,
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.events.show', $event->id))
+            ->assertOk()
+            ->assertSee('Assemblée annuelle')
+            ->assertSee('Rencontre annuelle des membres.');
     }
 
     private function createAdmin(): User
