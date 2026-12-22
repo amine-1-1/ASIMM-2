@@ -12,11 +12,6 @@ class EventController extends Controller
 {
     public function index(Request $request)
     {
-        // Page publique /calendrier.html : même méthode, autre route
-        if ($request->routeIs('events.calendar')) {
-            return $this->calendrierPublic();
-        }
-
         $evenements = Event::with('creator')
             ->orderBy('start_date', 'desc')
             ->paginate(15);
@@ -122,8 +117,14 @@ class EventController extends Controller
     }
 
     // Page publique : calendrier.html (dossier parent) rempli avec les événements publiés
-    private function calendrierPublic()
+    public function calendrierPublic(Request $request)
     {
+        $moisOffset = (int) $request->query('mois_offset', 0);
+        $mois = today()
+            ->copy()
+            ->startOfMonth()
+            ->addMonths($moisOffset);
+
         $evenements = Event::where('is_published', true)->orderBy('start_date')->get();
 
         // À venir : la date de fin n'est pas encore passée. Passés : du plus récent au plus ancien.
@@ -135,8 +136,7 @@ class EventController extends Controller
         // Événement à la une : le prochain événement à venir (s'il y en a un)
         $aLaUne = $aVenir->first();
 
-        // Mini-calendrier : mois du prochain événement, sinon le mois en cours
-        $mois = ($aLaUne?->start_date ?? today())->copy()->startOfMonth();
+        // Mini-calendrier : mois sélectionné par le paramètre mois_offset.
         $jour = $mois->copy()->startOfWeek(Carbon::SUNDAY);
         $dernierJour = $mois->copy()->endOfMonth()->endOfWeek(Carbon::SATURDAY);
         $jours = [];

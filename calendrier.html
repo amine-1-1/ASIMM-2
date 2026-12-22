@@ -303,6 +303,14 @@
                 <div class="event-calendar">
                   <div class="calendar-header">
                     <h4>{{ ucfirst($mois->locale('fr')->isoFormat('MMMM YYYY')) }}</h4>
+                    <a href="{{ route('events.calendar', array_merge(request()->query(), ['mois_offset' => (int) request('mois_offset', 0) - 1])) }}"
+                      aria-label="Mois précédent">
+                      <i class="bi bi-chevron-left"></i>
+                    </a>
+                    <a href="{{ route('events.calendar', array_merge(request()->query(), ['mois_offset' => (int) request('mois_offset', 0) + 1])) }}"
+                      aria-label="Mois suivant">
+                      <i class="bi bi-chevron-right"></i>
+                    </a>
                   </div>
                   <div class="calendar-body">
                     <div class="weekdays">
